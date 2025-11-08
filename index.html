@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Weather Cards — Manual Entry</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <header class="container">
+    <h1>Weather Cards — Manual Entry</h1>
+    <p class="subtitle">Type the weather details. No APIs. Your cards are saved in your browser.</p>
+  </header>
+
+  <main class="container">
+    <section aria-labelledby="form-title" class="card form-card">
+      <h2 id="form-title">Add a Weather Card</h2>
+      <form id="weather-form" novalidate>
+        <div class="grid two">
+          <div class="field">
+            <label for="city">City <span aria-hidden="true">*</span></label>
+            <input id="city" name="city" type="text" placeholder="e.g., Vijayawada" required aria-required="true"/>
+            <p class="error" id="city-error" role="alert" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="country">Country code</label>
+            <input id="country" name="country" type="text" placeholder="e.g., IN" maxlength="3"/>
+          </div>
+        </div>
+
+        <div class="grid three">
+          <div class="field">
+            <label for="temp">Temperature</label>
+            <input id="temp" name="temp" type="text" inputmode="decimal" placeholder="e.g., 30"/>
+          </div>
+          <div class="field">
+            <label for="unit">Unit</label>
+            <select id="unit" name="unit" aria-label="Temperature unit">
+              <option value="°C">°C</option>
+              <option value="°F">°F</option>
+              <option value="K">K</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="feels">Feels like</label>
+            <input id="feels" name="feels" type="text" inputmode="decimal" placeholder="e.g., 33"/>
+          </div>
+        </div>
+
+        <div class="grid three">
+          <div class="field">
+            <label for="condition">Condition</label>
+            <input id="condition" name="condition" type="text" placeholder="e.g., rain, sunny, haze"/>
+          </div>
+          <div class="field">
+            <label for="humidity">Humidity %</label>
+            <input id="humidity" name="humidity" type="text" inputmode="decimal" placeholder="e.g., 70"/>
+          </div>
+          <div class="field">
+            <label for="wind">Wind speed</label>
+            <input id="wind" name="wind" type="text" inputmode="decimal" placeholder="e.g., 8.5"/>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn primary" type="submit" id="add-btn" aria-label="Add card">Add</button>
+          <button class="btn ghost" type="button" id="clear-all-btn" aria-label="Clear all cards">Clear all</button>
+        </div>
+        <p class="help">Numbers are optional, but when provided they should be numeric. City is required.</p>
+        <p class="error" id="form-error" role="alert" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="empty-state" class="empty card" hidden>
+      <div class="empty-illustration" aria-hidden="true">
+        <!-- Simple sun & cloud -->
+        <svg viewBox="0 0 200 100" width="200" height="100">
+          <circle cx="50" cy="50" r="20" />
+          <circle cx="120" cy="60" r="20" />
+          <circle cx="140" cy="60" r="20" />
+          <circle cx="130" cy="50" r="20" />
+          <rect x="100" y="60" width="60" height="20" rx="10" />
+        </svg>
+      </div>
+      <div class="empty-copy">
+        <h2>No weather cards yet</h2>
+        <p>Use the form above to add your first city. Your cards are stored locally and will be here even after you refresh.</p>
+        <ul class="tips">
+          <li>Include a condition like <em>rain</em>, <em>sunny</em>, or <em>haze</em> to see a matching icon.</li>
+          <li>Keep numbers clean: whole ° for temperature, one decimal for wind.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section aria-labelledby="cards-title">
+      <h2 id="cards-title" class="sr-only">Weather Cards</h2>
+      <div id="cards" class="grid cards-grid"></div>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <p>Built for the “Manual Entry Weather Cards” assignment. No APIs, no tracking.</p>
+  </footer>
+
+  <template id="card-template">
+    <article class="card weather-card" role="group" aria-label="Weather card">
+      <div class="card-head">
+        <div class="title">
+          <h3 class="city"></h3>
+          <span class="country"></span>
+        </div>
+        <button class="icon-btn remove" title="Remove card" aria-label="Remove card">
+          <span class="sr-only">Remove</span>
+          <!-- trash icon -->
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path d="M3 6h18M8 6v12m4-12v12m4-12v12M9 6l1-2h4l1 2M5 6l1 14a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-14"/>
+          </svg>
+        </button>
+      </div>
+      <div class="card-main">
+        <div class="temp-row">
+          <div class="temp"></div>
+          <div class="feels"></div>
+        </div>
+        <div class="condition-row">
+          <div class="cond-icon" aria-hidden="true"></div>
+          <div class="cond-text"></div>
+        </div>
+        <div class="meta-row">
+          <div class="meta"><strong>Humidity:</strong> <span class="humidity"></span></div>
+          <div class="meta"><strong>Wind:</strong> <span class="wind"></span></div>
+          <div class="meta subdued"><span class="updated"></span></div>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>

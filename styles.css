@@ -1,0 +1,129 @@
+/* Minimal, beautiful, responsive UI */
+:root{
+  --bg:#0b1020;
+  --card:#121933;
+  --text:#e6e8ef;
+  --muted:#9aa3b2;
+  --accent:#5ac8fa;
+  --danger:#ff6b6b;
+  --shadow:0 10px 24px rgba(0,0,0,.35), 0 2px 6px rgba(0,0,0,.2);
+  --radius:16px;
+  --gap:14px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, Noto Sans, "Apple Color Emoji","Segoe UI Emoji";
+  color:var(--text);
+  background: radial-gradient(1200px 800px at 20% -10%, #1a245a 0%, #0b1020 40%) fixed;
+}
+
+h1,h2,h3{margin:0 0 8px}
+h1{font-size:clamp(22px, 2.4vw, 30px)}
+h2{font-size:18px}
+h3{font-size:20px}
+
+.container{max-width:1000px; margin:0 auto; padding:24px 16px}
+.subtitle{color:var(--muted)}
+
+.card{
+  background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+  border:1px solid rgba(255,255,255,.06);
+  border-radius:var(--radius);
+  box-shadow: var(--shadow);
+  padding:18px;
+  backdrop-filter: blur(6px);
+}
+
+.form-card .grid{margin-bottom:12px}
+.field{display:flex; flex-direction:column; gap:6px}
+label{font-size:14px; color:var(--muted)}
+input, select{
+  background:#0f1630;
+  border:1px solid rgba(255,255,255,.08);
+  color:var(--text);
+  padding:12px 12px;
+  border-radius:12px;
+  outline:none;
+}
+input:focus, select:focus{border-color:var(--accent); box-shadow:0 0 0 3px rgba(90,200,250,.25)}
+
+.help{color:var(--muted); margin:8px 0 0}
+.error{color:var(--danger); min-height:1.2em}
+
+.actions{display:flex; gap:10px; margin-top:10px}
+.btn{
+  border:0; padding:12px 16px; border-radius:999px; cursor:pointer;
+  transition: transform .15s ease, box-shadow .2s ease, background .2s ease;
+}
+.btn.primary{background:var(--accent); color:#081223; font-weight:700}
+.btn.primary:hover{transform: translateY(-1px); box-shadow:0 8px 18px rgba(90,200,250,.35)}
+.btn.ghost{background:transparent; color:var(--text); border:1px solid rgba(255,255,255,.18)}
+.btn.ghost:hover{background:rgba(255,255,255,.06)}
+
+.grid{display:grid; gap:var(--gap)}
+.grid.two{grid-template-columns:1fr}
+.grid.three{grid-template-columns:1fr}
+
+.cards-grid{
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  margin-top:16px;
+}
+
+@media(min-width:640px){
+  .grid.two{grid-template-columns:1fr 1fr}
+  .grid.three{grid-template-columns:1fr 1fr 1fr}
+  .cards-grid{grid-template-columns: repeat(2, minmax(0, 1fr))}
+}
+@media(min-width:960px){
+  .cards-grid{grid-template-columns: repeat(3, minmax(0, 1fr))}
+}
+
+.weather-card{
+  transition: transform .18s ease, box-shadow .18s ease;
+  overflow:hidden;
+}
+.weather-card:hover{
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px rgba(0,0,0,.45), 0 4px 10px rgba(0,0,0,.28);
+}
+
+.card-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:8px}
+.title{display:flex; align-items:baseline; gap:8px}
+.city{font-size:22px; line-height:1.2}
+.country{color:var(--muted); font-weight:600; letter-spacing:.06em}
+
+.card-main{display:flex; flex-direction:column; gap:10px}
+.temp-row{display:flex; align-items:baseline; justify-content:space-between}
+.temp{font-size:42px; font-weight:800}
+.feels{color:var(--muted)}
+
+.condition-row{display:flex; align-items:center; gap:10px}
+.cond-icon svg{width:28px; height:28px}
+.cond-text{font-weight:600}
+
+.meta-row{display:flex; flex-wrap:wrap; gap:12px; margin-top:6px}
+.meta{font-size:14px}
+.subdued{color:var(--muted)}
+
+.icon-btn{
+  background:transparent; border:1px solid rgba(255,255,255,.18); color:var(--text);
+  padding:8px; border-radius:12px; cursor:pointer;
+}
+.icon-btn:hover{background:rgba(255,255,255,.06)}
+
+/* Empty state */
+.empty{
+  display:flex; align-items:center; gap:18px; margin-top:16px
+}
+.empty svg{fill:#ffffff22; stroke:#ffffff22}
+.empty h2{margin:0 0 6px}
+.empty .tips{margin:10px 0 0 18px; color:var(--muted)}
+.footer{color:var(--muted); text-align:center; font-size:14px;}
+
+.sr-only{
+  position:absolute;
+  width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); border:0;
+}
